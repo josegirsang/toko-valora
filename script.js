@@ -164,6 +164,7 @@ if (daftarKeranjangDiv) {
                           "<h4>" + item.nama + "</h4>" +
                           "<p>" + hargaFormat + " x " + item.qty +"</p>" +
                         "</div>" +
+                        "<button class='btn-tambah-qty' data-index='" + index + "'>+</button>" +
                         "<button class='btn-hapus' data-index='" + index + "'>Hapus</button>" +
                       "</div>";
 
@@ -185,6 +186,20 @@ if (daftarKeranjangDiv) {
 
       localStorage.setItem("daftarKeranjang", JSON.stringify(dataKeranjang));
       localStorage.setItem("jumlahKeranjang", dataKeranjang.length);
+
+      location.reload();
+    });
+  });
+
+    let tombolTambahQty = document.querySelectorAll(".btn-tambah-qty");
+
+  tombolTambahQty.forEach(function (tombol) {
+    tombol.addEventListener("click", function () {
+      let indexTambah = Number(tombol.getAttribute("data-index"));
+
+      dataKeranjang[indexTambah].qty = dataKeranjang[indexTambah].qty + 1;
+
+      localStorage.setItem("daftarKeranjang", JSON.stringify(dataKeranjang));
 
       location.reload();
     });
