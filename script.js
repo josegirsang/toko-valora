@@ -164,6 +164,7 @@ if (daftarKeranjangDiv) {
                           "<h4>" + item.nama + "</h4>" +
                           "<p>" + hargaFormat + " x " + item.qty +"</p>" +
                         "</div>" +
+                        "<button class='btn-kurang-qty' data-index='" + index + "'>-</button>" +
                         "<button class='btn-tambah-qty' data-index='" + index + "'>+</button>" +
                         "<button class='btn-hapus' data-index='" + index + "'>Hapus</button>" +
                       "</div>";
@@ -202,6 +203,23 @@ if (daftarKeranjangDiv) {
       localStorage.setItem("daftarKeranjang", JSON.stringify(dataKeranjang));
 
       location.reload();
+    });
+  });
+
+  let tombolKurangQty = document.querySelectorAll(".btn-kurang-qty");
+
+  tombolKurangQty.forEach(function (tombol) {
+    tombol.addEventListener("click", function () {
+     let indexKurang = Number(tombol.getAttribute("data-index"));
+
+     dataKeranjang[indexKurang].qty = dataKeranjang[indexKurang].qty - 1;
+    if (dataKeranjang[indexKurang].qty ===0){
+      dataKeranjang.splice(indexKurang, 1);
+      localStorage.setItem("jumlahKeranjang", dataKeranjang.length);
+    }
+     localStorage.setItem("daftarKeranjang", JSON.stringify(dataKeranjang));
+
+     location.reload();
     });
   });
 }
